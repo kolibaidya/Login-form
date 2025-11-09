@@ -1,14 +1,13 @@
-
-import Login from "./components/ui/Login"
-import Register from "./components/ui/Register"
+import LoginPage from "./pages/LoginPage"
+import RegisterPage from "./pages/RegisterPage"
 
 const App = () => {
 
   return (
 
     <div>
-      <Login></Login>
-      <Register></Register>
+      <LoginPage />
+      <RegisterPage/>
     </div>
   )
 }

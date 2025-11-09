@@ -3,14 +3,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
-type RegisterForm = {
-  name: string;
+type LoginForm = {
   email: string;
   password: string;
 };
 
-export default function Register() {
-  const [formData, setFormData] = useState<RegisterForm>({ name: "", email: "", password: "" });
+export default function LoginPage() {
+  const [formData, setFormData] = useState<LoginForm>({ email: "", password: "" });
 
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
@@ -21,8 +20,8 @@ export default function Register() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-  if (formData.email && formData.password) {
-      setIsLoggedIn(true)
+    if (formData.email && formData.password) {
+      setIsLoggedIn(true);
     } else {
       alert("Please fill out all fields!");
     }
@@ -40,35 +39,30 @@ export default function Register() {
   return (
     <div className="w-full max-w-sm mx-auto mt-20 p-6 border rounded-2xl shadow-md">
 
-      <h2 className="text-xl font-semibold mb-4 text-center">Register</h2>
+      <h2 className="text-xl font-semibold mb-4 text-center">Login to your account</h2>
 
       <form onSubmit={handleSubmit}>
         <div className="gap-2 mb-3">
-          <Label className="mb-3">UserName</Label>
-          <Input
-            type="name"
-            name="name"
-            className="border w-full p-2 rounded"
-            onChange={handleChange}
-            value={formData.name}
-            placeholder="Enter your name"
-          />
-        </div>
-        <div className="gap-2 mb-3">
-          <Label className="mb-3">Email</Label>
+          <Label>Email</Label>
           <Input
             type="email"
             name="email"
             className="border w-full p-2 rounded"
             onChange={handleChange}
             value={formData.email}
-            placeholder="Enter your Email"
+            placeholder="Enter Your Email"
           />
         </div>
 
         <div className="grid gap-2 mb-3">
           <div className="flex items-center">
             <Label>Password</Label>
+            <a
+              href="#"
+              className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+            >
+              Forgot your password?
+            </a>
           </div>
           <Input
             type="password"
@@ -76,13 +70,10 @@ export default function Register() {
             className="border w-full p-2 rounded"
             onChange={handleChange}
             value={formData.password}
-            placeholder="Enter your password"
+            placeholder="Enter Your Password"
           />
         </div>
-        <Button type="submit" className="w-full bg-gray-500 text-white">
-          Create New Account
-        </Button>
-        <Button type="submit" className="w-full bg-blue-600 text-white mt-4">
+        <Button type="submit" className="w-full bg-blue-600 text-white">
           Login
         </Button>
       </form>
